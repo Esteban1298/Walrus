@@ -1,0 +1,267 @@
+body{
+    font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
+    line-height: 1.5;
+    margin: 0;
+    padding: 80px 0 0 0;
+}
+
+header{
+    display: grid;
+    gap: 1rem;
+    grid-template-columns: 140px 1fr 140px;
+    align-items: center;
+    position: fixed;
+    background-color: white;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 100;
+}
+
+h1{
+    margin: 0;
+    text-align: center;
+    font-size: 1.5rem;
+    transition: font-size .35s;
+}
+
+header button{
+    border: none;
+    background-color: transparent;
+    display: flex;
+    gap: .25rem;
+    flex-flow: column nowrap;
+    align-items: center;  
+}
+
+button .fas{
+    font-size: 1rem;
+}
+
+button .button-text{
+    text-transform: uppercase;
+    font-size: .5rem;
+    letter-spacing: 1px;
+}
+
+.header-button-group{
+    display: flex;
+    gap: .25rem;
+}
+
+.header-button-group:nth-of-type(2){
+   justify-content: end;
+}
+
+.menu-main,.menu-social{
+    background-color: black;
+}
+
+header,.article-body,footer,.menu-main,.menu-social{
+    padding: 1rem 2%;
+
+}
+
+nav ul{
+    list-style-type: none;
+    margin: 0;
+    padding: 0;
+    
+}
+
+nav a{
+    color: white;
+    display: block;
+    text-decoration: none;
+}
+
+.menu-main{
+    position: fixed;
+    top: 80px;
+    bottom: 0;
+    left: 0;
+    right: 50%;
+    transform: translateX(-100%);
+    transition: transform .5s;
+}
+
+.menu-social{
+    position: fixed;
+    top: 80px;
+    bottom: 0;
+    right: 0;
+    left: 50%;
+    text-align: right;
+    transform: translateX(100%);
+    transition: transform .5s;
+}
+
+.menu-main nav,.menu-social nav{
+    max-width: 200px;
+}
+
+.menu-social nav{
+    margin-left: auto;
+}
+
+.menu-main-active .menu-main,.menu-social-active .menu-social{
+    transform: translateX(0);
+}
+
+.menu-main a:hover, .menu-social a:hover{
+  animation: colorShift 1s .5s alternate infinite;
+}
+
+.menu-main a, .menu-social a{
+    position: relative;
+    padding: .25rem;
+}
+
+.menu-main a::after, .menu-social a::after{
+    content: "";
+    position: absolute;
+    /* left: 0; */
+    bottom: 0;
+    border-bottom: 1px solid white;
+    width: 0px;
+}
+
+.menu-main a::after{
+    left: 0;
+}
+
+.menu-social a::after{
+    right: 0;
+    /* left: unset; */
+}
+
+.menu-main a:hover:after, .menu-social a:hover:after{
+    animation: lineGrow .5s forwards;
+}
+
+@keyframes colorShift {
+    from{
+            background-color: black;
+    }
+    to{
+            background-color: hsl(240,30%,35%)
+    }
+}
+
+@keyframes lineGrow {
+    0%{
+        width: 0px;
+    }
+    100%{
+        width: 100%;
+    }
+}
+
+.search-container{
+    background-color: black;
+    color: white;
+    position: fixed;
+    top: 80px;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    transform: translateY(calc(-100% - 80px));
+    transition: transform .5s;
+}
+
+.search-active .search-container{
+    transform: translateY(0);
+}
+
+.search-container form{
+    gap: .5rem;
+    flex-flow: column nowrap;
+    display: flex;
+}
+
+.search-container label{
+    font-size: 2rem;
+
+}
+.search-container input{
+    border: 1px solid white;
+    background-color: transparent;
+    color: white;
+    font-size: 2rem;
+}
+
+label{
+    text-align: center;
+}
+
+h2{
+    margin: 0;
+    text-align: center;
+}
+
+.article-header{
+    display: grid;
+    gap: 2rem;
+}
+
+.article-excerpt{
+    font-weight: bold;
+    text-align: center;
+}
+
+
+.article-header-text{
+    display: flex;
+    gap: .75rem;
+    flex-flow: column nowrap;
+}
+
+.article-author-art-wrapper{
+    text-transform: uppercase;
+    font-size: .75rem;
+    letter-spacing: 1px;
+    text-align: center;
+}
+
+.article-date{
+    font-size: .75rem;
+    text-align: center;
+
+}
+
+.article-body{
+    max-width: 600px;
+    margin: auto;
+}
+
+
+
+@media screen and (min-width:700px) {
+.search-container form{
+    flex-flow: row nowrap;
+}
+h1{
+    font-size: 2.5rem;
+}
+}
+
+@media screen and (min-width:800px) {
+.article-header{
+    display: grid;
+    grid-template-columns: repeat(2,1fr);
+    background-color: black;
+    color: white;
+    align-items: center;
+    gap: 1rem;
+    padding-left: 1rem;
+}
+}
+
+img{
+    max-width: 100%;
+    height: auto;
+    display: block;
+}
